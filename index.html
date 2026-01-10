@@ -309,6 +309,16 @@
       color: var(--primary);
     }
 
+    .badge-purple {
+      background: #f3e8ff;
+      color: #7e22ce;
+    }
+
+    .badge-gray {
+      background: #f1f5f9;
+      color: #475569;
+    }
+
     .btn {
       padding: 10px 18px;
       border-radius: 8px;
@@ -465,7 +475,7 @@
           <rect x="2" y="5" width="20" height="14" rx="2"></rect>
           <line x1="2" y1="10" x2="22" y2="10"></line>
         </svg>
-        Sequra
+        Seguimiento Pagos
       </div>
       <div class="nav-item" onclick="navigate('payslips')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -584,31 +594,56 @@
         <div class="card">
           <h3>Nuevo Alumno</h3>
           <form id="form-alumno" style="margin-top:20px">
+            <!-- Row 1: Personal Info -->
             <div class="grid-4" style="margin-bottom:0">
-              <div class="form-group"><label>Nombre</label><input type="text" id="alumno-nombre" required></div>
-              <div class="form-group"><label>Coach</label><select id="alumno-coach" required></select></div>
+              <div class="form-group"><label>Nombre Alumno</label><input type="text" id="alumno-nombre" required></div>
+              <div class="form-group"><label>Email</label><input type="email" id="alumno-email"
+                  placeholder="estudiante@email.com"></div>
+              <div class="form-group"><label>Teléfono</label><input type="text" id="alumno-telefono"
+                  placeholder="+34 600..."></div>
+              <div class="form-group"><label>Fecha Inicio</label><input type="date" id="alumno-fecha" required></div>
+            </div>
+
+            <!-- Row 2: Sales Team -->
+            <div class="grid-4" style="margin-bottom:0">
+              <div class="form-group"><label>GDO (Setter)</label><input type="text" id="alumno-gdo"
+                  placeholder="Nombre Setter"></div>
+              <div class="form-group"><label>VTA (Closer)</label><input type="text" id="alumno-vta"
+                  placeholder="Nombre Closer"></div>
+              <div class="form-group"><label>Coach Asignado</label><select id="alumno-coach" required></select></div>
+              <div class="form-group"><label>% Comisión Coach</label><select id="alumno-comision">
+                  <option value="10">10%</option>
+                  <option value="15">15%</option>
+                  <option value="20">20%</option>
+                </select></div>
+            </div>
+
+            <!-- Row 3: Product & Payment -->
+            <div class="grid-4" style="margin-bottom:0">
               <div class="form-group"><label>Pack</label><select id="alumno-pack" required>
                   <option value="bronce">Bronce - 2.000€</option>
                   <option value="plata">Plata - 4.000€</option>
                   <option value="diamante">Diamante - 7.000€</option>
                 </select></div>
-              <div class="form-group"><label>Pago</label><select id="alumno-pago" required>
-                  <option value="1">Pago Único</option>
-                  <option value="2">2 Cuotas</option>
-                  <option value="3">3 Cuotas</option>
-                  <option value="sequra">Financiación Sequra</option>
+              <div class="form-group"><label>Plataforma Pago</label><select id="alumno-plataforma" required>
+                  <option value="stripe">Stripe</option>
+                  <option value="hotmart">Hotmart</option>
+                  <option value="transferencia">Transferencia</option>
+                  <option value="sequra">Sequra</option>
+                  <option value="klarna">Klarna</option>
+                </select></div>
+              <div class="form-group"><label>Depósito (Señal)</label><input type="number" id="alumno-deposito"
+                  placeholder="Ej: 500" value="0"></div>
+              <div class="form-group"><label>Estado</label><select id="alumno-estado">
+                  <option value="active">Activo</option>
+                  <option value="renewal">Renovación</option>
+                  <option value="refund">Reembolso</option>
+                  <option value="default">Moroso</option>
                 </select></div>
             </div>
-            <div class="grid-4" style="margin-bottom:0;align-items:end">
-              <div class="form-group"><label>Fecha Inicio</label><input type="date" id="alumno-fecha" required></div>
-              <div class="form-group" style="padding-bottom:10px">
-                <input type="checkbox" id="alumno-renovacion" style="width:auto;margin-right:8px">
-                <label for="alumno-renovacion" style="display:inline">Es Renovación (20%)</label>
-              </div>
-              <div class="form-group"></div>
-              <div class="form-group"><button type="submit" class="btn btn-primary" style="width:100%">+ Añadir
-                  Alumno</button></div>
-            </div>
+
+            <div class="form-group" style="margin-top:20px"><button type="submit" class="btn btn-primary"
+                style="width:100%">+ Registrar Alumno</button></div>
           </form>
         </div>
 
@@ -619,9 +654,8 @@
               <thead>
                 <tr>
                   <th>Alumno</th>
-                  <th>Coach</th>
-                  <th>Pack</th>
-                  <th>Método Pago</th>
+                  <th>Equipo</th>
+                  <th>Pack/Plataforma</th>
                   <th>Estado</th>
                   <th>Acciones</th>
                 </tr>
@@ -681,16 +715,16 @@
         </div>
 
         <div class="card">
-          <h3>Seguimiento Sequra</h3>
+          <h3>Seguimiento Financiero</h3>
           <table>
             <thead>
               <tr>
                 <th>Alumno</th>
-                <th>Coach</th>
+                <th>Plat.</th>
                 <th>Total</th>
-                <th>Fase 1 (70%)</th>
-                <th>Fase 2 (15%)</th>
-                <th>Fase 3 (15%)</th>
+                <th>F. Inicial (70%)</th>
+                <th>F. Media (15%)</th>
+                <th>F. Final (15%)</th>
                 <th>Estado</th>
               </tr>
             </thead>
@@ -729,37 +763,39 @@
 
     const DEMO_DATA = {
       coaches: [
-        { id: 'c1', name: 'María García', email: 'maria@legacy.com' },
-        { id: 'c2', name: 'Carlos López', email: 'carlos@legacy.com' },
-        { id: 'c3', name: 'Ana Martínez', email: 'ana@legacy.com' },
-        { id: 'c4', name: 'David Ruiz', email: 'david@legacy.com' },
-        { id: 'c5', name: 'Laura Fernández', email: 'laura@legacy.com' }
+        { id: 'c1', name: 'Jesus', email: 'jesus@legacy.com' },
+        { id: 'c2', name: 'Didac/Raul', email: 'didac.raul@legacy.com' },
+        { id: 'c3', name: 'Simon', email: 'simon@legacy.com' },
+        { id: 'c4', name: 'Manel', email: 'manel@legacy.com' },
+        { id: 'c5', name: 'Dani', email: 'dani@legacy.com' }
       ],
       alumnos: [
-        // Basic demo data set for new UI
-        { id: 'a1', name: 'Pedro Sánchez', coachId: 'c1', pack: 'diamante', paymentType: 'sequra', startDate: '2024-12-02', isRenewal: false, sequraPaid: { phase1: true, phase2: false, phase3: false }, paidInstallments: [0] },
-        { id: 'a2', name: 'Lucía Romero', coachId: 'c1', pack: 'plata', paymentType: '2', startDate: '2024-12-05', isRenewal: false, sequraPaid: { phase1: false, phase2: false, phase3: false }, paidInstallments: [0] },
-        { id: 'a16', name: 'Beatriz Álvarez', coachId: 'c2', pack: 'diamante', paymentType: 'sequra', startDate: '2024-12-01', isRenewal: false, sequraPaid: { phase1: true, phase2: false, phase3: false }, paidInstallments: [0] },
-        { id: 'a28', name: 'Adriana Campos', coachId: 'c3', pack: 'plata', paymentType: 'sequra', startDate: '2024-12-02', isRenewal: false, sequraPaid: { phase1: true, phase2: false, phase3: false }, paidInstallments: [0] },
-        { id: 'a38', name: 'Claudia Vega', coachId: 'c4', pack: 'diamante', paymentType: '2', startDate: '2024-12-03', isRenewal: false, sequraPaid: { phase1: false, phase2: false, phase3: false }, paidInstallments: [] },
-        { id: 'a46', name: 'Verónica León', coachId: 'c5', pack: 'plata', paymentType: '2', startDate: '2024-12-10', isRenewal: false, sequraPaid: { phase1: false, phase2: false, phase3: false }, paidInstallments: [] },
+        { id: 'a1', name: 'Pedro Sánchez', email: 'pedro@mail.com', gdo: 'Ana', vta: 'Luis', coachId: 'c1', pack: 'diamante', platform: 'sequra', deposito: 0, startDate: '2024-12-02', status: 'active', commissionRate: 10, sequraPaid: { p1: true, p2: false, p3: false }, paidInstallments: [0] },
+        { id: 'a2', name: 'Lucía Romero', email: 'lucia@mail.com', gdo: 'Ana', vta: 'Luis', coachId: 'c1', pack: 'plata', platform: 'transferencia', deposito: 500, startDate: '2024-12-05', status: 'active', commissionRate: 10, sequraPaid: { p1: false, p2: false, p3: false }, paidInstallments: [0] },
+        { id: 'a3', name: 'Beatriz Álvarez', email: 'bea@mail.com', gdo: 'Ana', vta: 'Luis', coachId: 'c2', pack: 'diamante', platform: 'sequra', deposito: 0, startDate: '2024-12-01', status: 'renewal', commissionRate: 20, sequraPaid: { p1: true, p2: false, p3: false }, paidInstallments: [0] },
+        { id: 'a4', name: 'Carlos Ruíz', email: 'carlos@mail.com', gdo: 'Ana', vta: 'Luis', coachId: 'c3', pack: 'bronce', platform: 'stripe', deposito: 0, startDate: '2025-01-02', status: 'active', commissionRate: 10, sequraPaid: { p1: false, p2: false, p3: false }, paidInstallments: [] },
+        { id: 'a5', name: 'Elena Gómez', email: 'elena@mail.com', gdo: 'Ana', vta: 'Luis', coachId: 'c4', pack: 'plata', platform: 'klarna', deposito: 0, startDate: '2024-11-15', status: 'default', commissionRate: 10, sequraPaid: { p1: true, p2: false, p3: false }, paidInstallments: [0] },
       ]
     };
 
-    // Fill more demo data programmatically to make charts look good
-    for (let i = 0; i < 30; i++) {
+    // Fill mock data
+    for (let i = 0; i < 15; i++) {
       const cId = DEMO_DATA.coaches[Math.floor(Math.random() * 5)].id;
       const packKey = Object.keys(PACKS)[Math.floor(Math.random() * 3)];
-      const payType = Math.random() > 0.4 ? 'sequra' : '1';
+      const plat = Math.random() > 0.4 ? 'sequra' : (Math.random() > 0.5 ? 'stripe' : 'hotmart');
       DEMO_DATA.alumnos.push({
         id: 'gen' + i,
         name: 'Cliente Demo ' + i,
+        email: `cliente${i}@demo.com`,
+        gdo: 'SetterDemo', vta: 'CloserDemo',
         coachId: cId,
         pack: packKey,
-        paymentType: payType,
+        platform: plat,
+        deposito: Math.random() > 0.8 ? 500 : 0,
         startDate: new Date(2024, 11, Math.floor(Math.random() * 28) + 1).toISOString().split('T')[0],
-        isRenewal: Math.random() > 0.8,
-        sequraPaid: { phase1: true, phase2: false, phase3: false },
+        status: 'active',
+        commissionRate: 10,
+        sequraPaid: { p1: true, p2: false, p3: false },
         paidInstallments: [0]
       });
     }
@@ -770,12 +806,12 @@
     // LOGIC
     // ==========================================
     function loadData() {
-      const saved = localStorage.getItem('coachSystem_v2'); // New namespace for new version
+      const saved = localStorage.getItem('coachSystem_v3'); // Version bump
       if (saved) { data = JSON.parse(saved); }
       else { data = JSON.parse(JSON.stringify(DEMO_DATA)); saveData(); }
     }
 
-    function saveData() { localStorage.setItem('coachSystem_v2', JSON.stringify(data)); }
+    function saveData() { localStorage.setItem('coachSystem_v3', JSON.stringify(data)); }
 
     function resetToDemo() {
       if (confirm('Reiniciar datos?')) {
@@ -788,19 +824,8 @@
     function navigate(viewId) {
       document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
       document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
-
       document.getElementById('view-' + viewId).classList.remove('hidden');
       event.currentTarget.classList.add('active');
-
-      // Update header title
-      const titles = {
-        dashboard: 'Dashboard General',
-        alumnos: 'Gestión de Alumnos',
-        coaches: 'Equipo de Coaches',
-        sequra: 'Financiación Sequra',
-        payslips: 'Nóminas y Comisiones'
-      };
-      document.querySelector('.header-title h2').textContent = titles[viewId] || 'Panel';
     }
 
     function toggleTheme() {
@@ -819,21 +844,26 @@
 
     // --- CALCULATION CORE ---
     function calculatePayments(alumno) {
+      if (alumno.status === 'refund') return []; // No commissions if refunded
+      if (alumno.status === 'default') return []; // STOP future commissions if moroso (simplified)
+
       const pack = PACKS[alumno.pack];
-      const baseRate = alumno.isRenewal ? 0.20 : 0.10;
+      const realPrice = pack.price - (alumno.deposito || 0); // Deposito reduced from total
+      const rate = (alumno.commissionRate || 10) / 100;
       const startDate = new Date(alumno.startDate);
       const payments = [];
 
-      if (alumno.paymentType === 'sequra') {
-        payments.push({ date: startDate, amount: pack.price * 0.70 * baseRate, concept: 'Sequra F1 (70%)', phase: 1, paid: alumno.sequraPaid.phase1 });
-        payments.push({ date: addMonths(startDate, 3), amount: pack.price * 0.15 * baseRate, concept: 'Sequra F2 (15%)', phase: 2, paid: alumno.sequraPaid.phase2 });
-        payments.push({ date: addMonths(startDate, 12), amount: pack.price * 0.15 * baseRate, concept: 'Sequra F3 (15%)', phase: 3, paid: alumno.sequraPaid.phase3 });
+      // Special logic for Sequra ONLY
+      if (alumno.platform === 'sequra') {
+        payments.push({ date: startDate, amount: realPrice * 0.70 * rate, concept: 'Fase Inicial (70%)', phase: 1, paid: alumno.sequraPaid.p1 });
+        payments.push({ date: addMonths(startDate, 3), amount: realPrice * 0.15 * rate, concept: 'Fase Media (15%)', phase: 2, paid: alumno.sequraPaid.p2 });
+        payments.push({ date: addMonths(startDate, 12), amount: realPrice * 0.15 * rate, concept: 'Fase Final (15%)', phase: 3, paid: alumno.sequraPaid.p3 });
       } else {
-        const parts = parseInt(alumno.paymentType);
-        const amount = (pack.price * baseRate) / parts;
-        for (let i = 0; i < parts; i++) {
-          payments.push({ date: addMonths(startDate, i), amount: amount, concept: parts === 1 ? 'Pago Único' : `Cuota ${i + 1}/${parts}`, paid: (alumno.paidInstallments || []).includes(i) || (i === 0) });
-        }
+        // All other platforms (Stripe, Hotmart, Transfer, Klarna) treated as single or split payments
+        // For demo simplicity, non-sequra are treated as 1-time payments mostly unless split logic needed
+        // Assuming Standard Split for non-sequra is Just 1 payment for MVP unless specified otherwise
+        // User said: "12 payments only for Sequra". So others = 1 payment.
+        payments.push({ date: startDate, amount: realPrice * rate, concept: 'Pago Único', paid: (alumno.paidInstallments || []).includes(0) });
       }
       return payments;
     }
@@ -842,13 +872,14 @@
     function refreshAll() {
       // Update stats
       document.getElementById('stat-coaches').textContent = data.coaches.length;
-      document.getElementById('stat-alumnos').textContent = data.alumnos.length;
+      document.getElementById('stat-alumnos').textContent = data.alumnos.filter(a => a.status === 'active').length;
 
       let pending = 0, month = 0;
       const curMonth = getMonthKey(new Date());
       let upcoming = [];
 
       data.alumnos.forEach(a => {
+        if (a.status === 'refund') return;
         const pay = calculatePayments(a);
         const c = data.coaches.find(x => x.id === a.coachId);
         pay.forEach(p => {
@@ -906,9 +937,9 @@
 
       // Coaches
       document.getElementById('lista-coaches').innerHTML = data.coaches.map(c => {
-        const myAlumnos = data.alumnos.filter(a => a.coachId === c.id);
+        const myAlumnos = data.alumnos.filter(a => a.coachId === c.id && a.status === 'active');
         let myPending = 0;
-        myAlumnos.forEach(a => calculatePayments(a).forEach(p => { if (!p.paid) myPending += p.amount }));
+        data.alumnos.filter(a => a.coachId === c.id).forEach(a => calculatePayments(a).forEach(p => { if (!p.paid) myPending += p.amount }));
         return `<tr>
                 <td><div style="font-weight:600">${c.name}</div></td>
                 <td>${c.email}</td>
@@ -919,18 +950,32 @@
             </tr>`;
       }).join('');
 
-      // Alumnos
+      // Alumnos Logic
+      function getStatusBadge(s) {
+        if (s === 'active') return '<span class="badge badge-green">Activo</span>';
+        if (s === 'renewal') return '<span class="badge badge-purple">Renovación</span>';
+        if (s === 'default') return '<span class="badge badge-red">Moroso</span>';
+        if (s === 'refund') return '<span class="badge badge-gray">Reembolso</span>';
+        return '<span class="badge badge-yellow">' + s + '</span>';
+      }
+
       document.getElementById('lista-alumnos').innerHTML = data.alumnos.map(a => {
         const name = data.coaches.find(c => c.id === a.coachId)?.name || 'N/A';
         const pack = PACKS[a.pack];
-        const end = addMonths(a.startDate, pack.months);
-        const active = new Date() < end;
         return `<tr>
-                <td><div style="font-weight:600">${a.name}</div><div style="font-size:0.75rem;color:var(--text-muted)">${a.isRenewal ? 'Renovación' : ''}</div></td>
-                <td>${name}</td>
-                <td>${pack.name}</td>
-                <td>${a.paymentType === 'sequra' ? 'Sequra' : a.paymentType + ' Pagos'}</td>
-                <td><span class="badge ${active ? 'badge-green' : 'badge-yellow'}">${active ? 'Activo' : 'Finalizado'}</span></td>
+                <td>
+                  <div style="font-weight:600">${a.name}</div>
+                  <div style="font-size:0.75rem;color:var(--text-muted)">${a.email}</div>
+                </td>
+                <td>
+                   <div style="font-size:0.8rem"><strong>C:</strong> ${name}</div>
+                   <div style="font-size:0.75rem;color:var(--text-muted)">GDO: ${a.gdo || '-'} | VTA: ${a.vta || '-'}</div>
+                </td>
+                <td>
+                   <div>${pack.name}</div>
+                   <div style="font-size:0.75rem;text-transform:uppercase;color:var(--primary)">${a.platform}</div>
+                </td>
+                <td>${getStatusBadge(a.status)}</td>
                 <td><button class="btn btn-sm btn-secondary" onclick="deleteAlumno('${a.id}')">Eliminar</button></td>
             </tr>`;
       }).join('');
@@ -941,21 +986,22 @@
       const sel2 = document.getElementById('payslip-coach');
       if (sel2) sel2.innerHTML = '<option value="">Seleccionar...</option>' + data.coaches.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
 
-      // Sequra (simplified for brevity of rewrite)
-      const seqOps = data.alumnos.filter(a => a.paymentType === 'sequra');
+      // Sequra/Platform Tracking
+      const finAlumnos = data.alumnos.filter(a => ['sequra', 'klarna'].includes(a.platform));
       let p2 = 0, p3 = 0;
-      document.getElementById('lista-sequra').innerHTML = seqOps.map(a => {
-        const ps = calculatePayments(a);
+      document.getElementById('lista-sequra').innerHTML = finAlumnos.map(a => {
+        const ps = calculatePayments(a); // Might return empty if refunded
+        if (ps.length < 3) return ''; // Skip non-standard
         if (!ps[1].paid) p2 += ps[1].amount;
         if (!ps[2].paid) p3 += ps[2].amount;
         return `<tr>
                 <td>${a.name}</td>
-                <td>${data.coaches.find(c => c.id === a.coachId)?.name}</td>
-                <td>${formatCurrency(PACKS[a.pack].price)}</td>
+                <td><span class="badge badge-blue" style="text-transform:uppercase">${a.platform}</span></td>
+                <td>${formatCurrency(PACKS[a.pack].price - (a.deposito || 0))}</td>
                 <td><span class="badge ${ps[0].paid ? 'badge-green' : 'badge-yellow'}">F1</span></td>
                 <td><span class="badge ${ps[1].paid ? 'badge-green' : 'badge-yellow'}">F2</span></td>
                 <td><span class="badge ${ps[2].paid ? 'badge-green' : 'badge-yellow'}">F3</span></td>
-                <td><span class="badge badge-blue">Seguimiento</span></td>
+                <td>${getStatusBadge(a.status)}</td>
             </tr>`;
       }).join('');
       document.getElementById('sequra-pendiente-3m').textContent = formatCurrency(p2);
@@ -981,14 +1027,22 @@
       const obj = {
         id: Math.random().toString(36),
         name: document.getElementById('alumno-nombre').value,
+        email: document.getElementById('alumno-email').value,
+        gdo: document.getElementById('alumno-gdo').value,
+        vta: document.getElementById('alumno-vta').value,
         coachId: document.getElementById('alumno-coach').value,
+        commissionRate: parseFloat(document.getElementById('alumno-comision').value),
         pack: document.getElementById('alumno-pack').value,
-        paymentType: document.getElementById('alumno-pago').value,
+        platform: document.getElementById('alumno-plataforma').value,
+        deposito: parseFloat(document.getElementById('alumno-deposito').value) || 0,
+        status: document.getElementById('alumno-estado').value,
         startDate: document.getElementById('alumno-fecha').value,
-        isRenewal: document.getElementById('alumno-renovacion').checked,
-        sequraPaid: { phase1: true, phase2: false, phase3: false }, paidInstallments: [0]
+        sequraPaid: { p1: true, p2: false, p3: false }, paidInstallments: [0]
       };
-      data.alumnos.push(obj); saveData(); refreshAll(); e.target.reset(); alert('Alumno añadido');
+      data.alumnos.push(obj); saveData(); refreshAll();
+      document.getElementById('form-alumno').reset();
+      document.getElementById('alumno-fecha').value = new Date().toISOString().split('T')[0];
+      alert('Alumno añadido');
     });
 
     function deleteCoach(id) { if (confirm('Borrar?')) { data.coaches = data.coaches.filter(x => x.id !== id); saveData(); refreshAll(); } }
@@ -1005,14 +1059,15 @@
                 <div><h3>PAYSLIP ${getMonthName(mid)}</h3><p>${c.name}</p></div>
                 <div style="text-align:right"><span class="badge badge-yellow">Pendiente de Aprobación</span></div>
             </div>
-            <table><thead><tr><th>Conc</th><th>Imp</th></tr></thead><tbody>`;
+            <table><thead><tr><th>Alumno</th><th>Concepto</th><th>Imp</th></tr></thead><tbody>`;
 
       let total = 0;
       data.alumnos.filter(a => a.coachId === cid).forEach(a => {
         calculatePayments(a).forEach(p => {
           if (p.paid && getMonthKey(p.date) === mid) {
             total += p.amount;
-            html += `<tr><td>${a.name} - ${p.concept}</td><td>${formatCurrency(p.amount)}</td></tr>`;
+            html += `<tr><td>${a.name} <span style="font-size:0.8rem;color:#666">(${a.platform})</span></td>
+                   <td>${p.concept}</td><td>${formatCurrency(p.amount)}</td></tr>`;
           }
         });
       });
